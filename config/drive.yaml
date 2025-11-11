@@ -1,0 +1,5 @@
+arduino_bridge:
+  ros__parameters:
+    wheel_radius: 0.0635
+    track_width: 0.48
+    ticks_per_rev: 1300.0

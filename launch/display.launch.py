@@ -44,5 +44,19 @@ def generate_launch_description():
             name='rviz2',
             output='screen',
             arguments=['-d', rviz_config_file],
-        )
+        ),
+        Node(
+            package='waiter_robot',
+            executable='arduino_bridge',
+            name='arduino_bridge',
+            output='screen',
+            parameters=[os.path.join(pkg_share, 'config', 'drive.yaml')]
+        ),
+        Node(
+            package='robot_localization',
+            executable='ekf_node',
+            name='ekf_filter_node',
+            output='screen',
+            parameters=[os.path.join(pkg_share, 'config', 'ekf.yaml')]
+        ),
     ])
